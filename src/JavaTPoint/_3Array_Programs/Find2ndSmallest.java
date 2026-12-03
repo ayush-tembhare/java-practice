@@ -2,20 +2,22 @@ package JavaTPoint._3Array_Programs;
 
 public class Find2ndSmallest {
 	public static void main(String[] args) {
-		
-		int[] arr={1,7,5,9,2,3,10,6};
-		
-		for(int i=0;i<arr.length-1;i++) {
-			for(int j=i+1;j<arr.length;j++) {
-				if(arr[i]>arr[j]) {
-					int temp=arr[j];
-					arr[j]=arr[i];
-					arr[i]=temp;
-				}
+
+		int[] arr = { 1, 7, 5, 9, 2, 3, 10, 6 };
+
+		int min1 = Integer.MAX_VALUE;
+		int min2 = Integer.MAX_VALUE;
+		for (int i = 0; i < arr.length; i++) {
+			if (arr[i] < min1) {
+				min2 = min1;
+				min1 = arr[i];
+			} else if (arr[i] < min2 && arr[i] != min1) {
+				// Current number is between smallest and secondSmallest
+				min2 = arr[i];
 			}
 		}
-		System.out.println("The 2nd Smallest num in array is  "+ arr[1]);
-	}
 
+		System.out.println("The 2nd Smallest num in array is  " + min2);
+	}
 
 }
